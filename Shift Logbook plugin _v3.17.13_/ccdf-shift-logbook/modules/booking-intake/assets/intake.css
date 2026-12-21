@@ -1,0 +1,323 @@
+/* CCDF Booking Intake board */
+.ccdf .bi-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ccdf .bi-head h3 { margin: 0; letter-spacing: .5px; }
+.ccdf .bi-head h3 .bi-count { display: inline-block; font: inherit; font-weight: 700; color: #fff; background: #0f766e; border-radius: 6px; padding: 0 10px; margin-left: 6px; line-height: 1.5; }
+.ccdf .bi-add { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin: 16px 0 4px; }
+.ccdf .bi-add .form-group { margin-bottom: 0; }
+.ccdf .bi-add-name { flex: 1 1 280px; }
+.ccdf .bi-add-sex { flex: 0 0 230px; }
+.ccdf .bi-add button { height: 42px; }
+
+/* one row per person; same text size as the Active Post History */
+.ccdf .bi-table th, .ccdf .bi-table td { padding: 8px; vertical-align: middle; }
+.ccdf .bi-table tbody td, .ccdf .bi-table tbody td * { font-size: 0.8rem; font-weight: 400; color: var(--text); }
+.ccdf .bi-table .bi-col-flag, .ccdf .bi-table td.bi-flag { text-align: center; width: 1%; white-space: nowrap; }
+.ccdf .bi-table .bi-col-handle, .ccdf .bi-table td.bi-handle { width: 1%; }
+.ccdf .bi-table .bi-col-sex { width: 1%; }
+.ccdf .bi-table .bi-col-time { width: 1%; white-space: nowrap; }
+.ccdf .bi-table .bi-col-act { width: 1%; }
+.ccdf .bi-handle { cursor: grab; text-align: center; font-size: 1.1rem !important; color: var(--text-muted) !important; touch-action: none; user-select: none; }
+.ccdf .bi-row.bi-dragging { opacity: .85; outline: 2px dashed var(--primary); }
+.ccdf .bi-row.bi-dragging .bi-handle { cursor: grabbing; }
+body.bi-no-select { user-select: none; -webkit-user-select: none; }
+.ccdf .bi-row.bi-colored td { background: var(--bi-row) !important; }
+/* text on a colored row: black on light colors, white on dark colors (worked out from the color) */
+.ccdf .bi-row.bi-colored td, .ccdf .bi-row.bi-colored td * { color: var(--bi-row-fg, #000) !important; }
+.ccdf .bi-time span { display: block; white-space: nowrap; }
+.ccdf .bi-time .bi-elapsed { color: var(--text-muted) !important; }
+.ccdf .bi-row.bi-colored .bi-time .bi-elapsed { color: var(--bi-row-fg, #000) !important; opacity: .8; }
+.ccdf .bi-name { min-width: 180px; }
+.ccdf .bi-name .bi-edit { background: none; border: none; padding: 0 4px; margin-left: 6px; cursor: pointer; opacity: .55; }
+.ccdf .bi-name .bi-edit:hover { opacity: 1; background: none; }
+.ccdf .bi-name-input { padding: 4px 6px !important; }
+.ccdf .bi-sex select { padding: 4px 6px; min-width: 56px; }
+.ccdf .bi-check { display: inline-flex; margin: 0; justify-content: center; }
+.ccdf .bi-check input { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: #16a34a; }
+.ccdf .bi-check input:disabled { cursor: not-allowed; }
+.ccdf .bi-hint { margin-top: 10px; font-size: 0.8rem; }
+
+@media print {
+  @page { size: letter landscape; margin: 0.4in; }
+  .ccdf .bi-print-date { text-align: right; margin-bottom: 4px; }
+  .ccdf .bi-table select, .ccdf .bi-table input { display: none !important; }
+  .ccdf .bi-table .print-only { display: inline !important; }
+  .ccdf .bi-print-mark { font-size: 1rem !important; }
+  .ccdf .bi-row.bi-colored td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+/* headers wrap so every column (and Clear) fits on screen */
+.ccdf .bi-table th { white-space: normal; line-height: 1.2; }
+.ccdf .bi-table th.bi-col-flag { width: 7%; min-width: 64px; white-space: normal; }
+.ccdf .bi-table .bi-col-time { white-space: normal; width: 9%; }
+.ccdf .bi-name { min-width: 140px; }
+.ccdf .bi-table tbody td .bi-act button { color: #fff !important; font-weight: 600; }
+
+/* time alerts */
+.ccdf .bi-table tbody td .bi-alert { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 4px; font-weight: 700 !important; background: rgba(0,0,0,.08); white-space: nowrap; }
+.ccdf .bi-row.bi-over td .bi-alert { background: #b91c1c; color: #fff !important; }
+.ccdf .bi-row.bi-warn td .bi-alert { background: #92400e; color: #fff !important; }
+.ccdf .bi-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); }
+.ccdf .bi-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.ccdf .bi-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); }
+@media print { .ccdf .bi-legend { color: #000; } .ccdf .bi-swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* wider board so every check box and the Clear button fit */
+.ccdf.ccdf-bi .container { max-width: 1500px; }
+.ccdf .bi-table th.bi-col-flag { min-width: 58px; width: auto; }
+.ccdf .bi-add-name { flex: 1 1 200px; }
+.ccdf .bi-add-number { flex: 0 1 170px; }
+.ccdf .bi-table .bi-col-number { width: 1%; white-space: nowrap; }
+.ccdf .bi-number { white-space: nowrap; }
+.ccdf .bi-name { min-width: 110px; }
+.ccdf .bi-table .bi-edit, .ccdf .bi-table .bi-edit:hover { background: none !important; border: none; padding: 0 4px; margin-left: 6px; cursor: pointer; opacity: .55; min-width: 0; box-shadow: none; }
+.ccdf .bi-table .bi-edit:hover { opacity: 1; }
+
+/* colored rows: the Sex list and edit boxes keep the normal field look so the letter stays visible */
+.ccdf .bi-row.bi-colored td select, .ccdf .bi-row.bi-colored td select option,
+.ccdf .bi-row.bi-colored td input.bi-name-input { color: var(--text) !important; background-color: var(--input-bg) !important; font-weight: 600 !important; }
+@media print { .ccdf .bi-head h3 .bi-count { color: #000; background: none; border: 1px solid #000; } }
+/* Clear button: always white text, on every row color and in every theme */
+.ccdf .bi-table tbody tr td.bi-act button, .ccdf .bi-table tbody tr.bi-colored td.bi-act button,
+.ccdf .bi-table tbody tr td.bi-act button:hover, .ccdf .bi-table tbody tr.bi-colored td.bi-act button:hover {
+  color: #fff !important; -webkit-text-fill-color: #fff; background: #475569 !important; border-color: #475569 !important; opacity: 1 !important; font-weight: 600 !important;
+}
+.ccdf .bi-table tbody tr td.bi-act button:hover { background: #334155 !important; }
+
+/* Inmate Type */
+.ccdf .bi-add-type { flex: 0 0 150px; }
+.ccdf .bi-type select { padding: 4px 6px; min-width: 92px; }
+.ccdf .bi-table .bi-col-type { width: 1%; white-space: nowrap; }
+.ccdf .bi-row.bi-colored td.bi-type select, .ccdf .bi-row.bi-colored td.bi-type select option { color: var(--text) !important; background-color: var(--input-bg) !important; font-weight: 600 !important; }
+/* a check box that does not apply (CCSO Prints for Marshal inmates) */
+.ccdf .bi-table td.bi-na .bi-check { opacity: .35; }
+.ccdf .bi-table td.bi-na input { cursor: not-allowed; }
+/* bottom bar: sort buttons and Go to Top */
+.ccdf .bi-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.ccdf .bi-sort { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ccdf .bi-sort-label { font-weight: 600; font-size: 0.9rem; }
+/* warning / overdue tag in Time in System: white outline so it stands out on any row color */
+.ccdf .bi-table tbody td .bi-alert { border: 2px solid #fff !important; box-shadow: 0 0 0 1px rgba(0,0,0,.35); padding: 1px 6px; }
+.ccdf .bi-row.bi-colored td .bi-alert { color: #fff !important; }
+.ccdf .bi-row.bi-colored td .bi-time-in, .ccdf .bi-row.bi-colored td .bi-text, .ccdf .bi-row.bi-colored td .muted { color: var(--bi-row-fg, #000) !important; }
+@media print { .ccdf .bi-table tbody td .bi-alert { border-color: #000 !important; box-shadow: none; } }
+
+/* ---------- printed booking sheet: landscape, and shrunk to fit every column on the page ---------- */
+@media print {
+  .ccdf.ccdf-bi .container { max-width: none !important; width: 100% !important; padding: 0 !important; }
+  .ccdf .bi-block .table-wrap { overflow: visible !important; }
+  .ccdf .bi-table { width: 100% !important; table-layout: auto; zoom: var(--bi-print-zoom, 1); }
+  .ccdf .bi-table th, .ccdf .bi-table td { padding: 3px 4px !important; }
+  .ccdf .bi-table th { font-size: 0.72rem !important; }
+  .ccdf .bi-table tbody td, .ccdf .bi-table tbody td * { font-size: 0.72rem !important; }
+  .ccdf .bi-table th.bi-col-flag, .ccdf .bi-table .bi-col-time, .ccdf .bi-name { min-width: 0 !important; }
+  .ccdf .bi-table .bi-edit { display: none !important; }
+  .ccdf .bi-table .bi-alert { font-size: 0.65rem !important; padding: 0 4px; }
+  .ccdf .bi-hint, .ccdf .bi-bottom { display: none !important; }
+}
+
+/* used for a moment before printing to measure the table at page width with the print sizes */
+.ccdf.bi-fit-measure .container { max-width: none !important; width: 980px !important; padding: 0 !important; }
+.ccdf.bi-fit-measure .bi-table th, .ccdf.bi-fit-measure .bi-table td { padding: 3px 4px !important; }
+.ccdf.bi-fit-measure .bi-table th, .ccdf.bi-fit-measure .bi-table tbody td, .ccdf.bi-fit-measure .bi-table tbody td * { font-size: 0.72rem !important; }
+.ccdf.bi-fit-measure .bi-table th.bi-col-flag, .ccdf.bi-fit-measure .bi-table .bi-col-time, .ccdf.bi-fit-measure .bi-name { min-width: 0 !important; }
+.ccdf.bi-fit-measure .bi-table .no-print, .ccdf.bi-fit-measure .bi-table .bi-edit, .ccdf.bi-fit-measure .bi-table select { display: none !important; }
+.ccdf.bi-fit-measure .bi-table .print-only { display: inline !important; }
+
+/* ---------- booking watch log (1.9) ---------- */
+.ccdf-bi .bi-watch-badge { display: block; margin-top: 4px; font-size: 12px; line-height: 1.3; }
+.ccdf-bi .bi-watch-badge.is-started { font-weight: 600; }
+.ccdf-bi .bi-watch-need { background: #b91c1c; color: #fff !important; border: 2px solid #fff; border-radius: 6px; padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer; animation: bi-watch-pulse 1.2s ease-in-out infinite; }
+.ccdf-bi .bi-watch-need:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+@keyframes bi-watch-pulse { 50% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .ccdf-bi .bi-watch-need { animation: none; } }
+.ccdf-bi .bi-watch-card { max-width: 640px; border-top: 6px solid #dc2626; }
+.ccdf-bi #bi-watch-title { color: #dc2626; font-size: 22px; }
+.ccdf-bi .bi-watch-list { list-style: none; margin: 12px 0; padding: 0; max-height: 46vh; overflow-y: auto; }
+.ccdf-bi .bi-watch-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.ccdf-bi .bi-watch-list li .muted { grid-column: 1; font-size: 13px; }
+.ccdf-bi .bi-watch-list li .bi-watch-ok { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; }
+.ccdf-bi .bi-watch-docbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.ccdf-bi .bi-watch-docbar .btn { text-decoration: none; }
+.ccdf-bi #bi-sound.bi-sound-off { border: 2px dashed #dc2626; }
+.ccdf-bi .bi-watch-frame { position: absolute; width: 1px; height: 1px; border: 0; left: -9999px; top: 0; }
+@media (max-width: 560px) {
+  .ccdf-bi .bi-watch-list li { grid-template-columns: 1fr; }
+  .ccdf-bi .bi-watch-list li .bi-watch-ok { grid-column: 1; grid-row: auto; margin-top: 6px; }
+}
+@media print { .ccdf-bi .bi-watch-frame { display: none; } }
+@media print {
+  .ccdf-bi .bi-watch-need { animation: none; background: none !important; color: #000 !important; border: 1px solid #000; font-weight: 700; padding: 0 4px; }
+}
+.ccdf-bi .bi-watch-btns { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.ccdf-bi .bi-watch-list li .bi-watch-ok { grid-column: auto; grid-row: auto; }
+.ccdf-bi .bi-watch-printrow { margin-left: 6px; padding: 0 6px; border-radius: 4px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-size: 12px; line-height: 18px; }
+.ccdf-bi .bi-watch-docbar { align-items: center; }
+@media (max-width: 560px) { .ccdf-bi .bi-watch-btns { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; } }
+
+/* ---------- security check reminders (1.10) ---------- */
+.ccdf-bi #bi-check { z-index: 10001; }
+.ccdf-bi .bi-check-card { max-width: 640px; border-top: 6px solid #f59e0b; }
+.ccdf-bi #bi-check.is-late .bi-check-card { border-top-color: #dc2626; }
+.ccdf-bi #bi-check-title { color: #b45309; font-size: 22px; }
+.ccdf-bi #bi-check.is-late #bi-check-title { color: #dc2626; }
+.ccdf-bi .bi-check-text { font-weight: 700; font-size: 16px; padding: 10px 12px; border-radius: 8px; background: rgba(245, 158, 11, 0.14); border-left: 4px solid #f59e0b; }
+.ccdf-bi #bi-check.is-late .bi-check-text { background: rgba(220, 38, 38, 0.12); border-left-color: #dc2626; }
+.ccdf-bi .bi-watch-list li.is-late { border-color: #dc2626; border-width: 2px; }
+.ccdf-bi .bi-check-info { display: block; margin-top: 2px; font-weight: 400; }
+.ccdf-bi .bi-check-due { background: #b45309; }
+
+/* ---------- Cell column (1.11) ---------- */
+.ccdf .bi-add-cell { flex: 0 0 150px; }
+.ccdf .bi-cell select { padding: 4px 6px; min-width: 92px; max-width: 170px; }
+.ccdf .bi-table .bi-col-cell { width: 1%; white-space: nowrap; }
+.ccdf .bi-row.bi-colored td.bi-cell select, .ccdf .bi-row.bi-colored td.bi-cell select option { color: var(--text) !important; background-color: var(--input-bg) !important; font-weight: 600 !important; }
+@media print { .ccdf .bi-cell select { display: none !important; } .ccdf .bi-cell .print-only { font-weight: 700; } }
+.ccdf .bi-add-name { flex: 1 1 150px; }
+.ccdf .bi-add-number { flex: 0 1 140px; }
+.ccdf .bi-add-type { flex: 0 0 120px; }
+.ccdf .bi-add-cell { flex: 0 0 140px; }
+.ccdf .bi-add-sex { flex: 0 0 190px; }
+
+/* ---------- compact board: every column fits the window, no side scrolling (1.11.2) ---------- */
+@media screen {
+  .ccdf.ccdf-bi .container { max-width: none; padding-left: 12px; padding-right: 12px; }
+  .ccdf-bi .bi-block { padding-left: 14px; padding-right: 14px; }
+  .ccdf .bi-table { width: 100%; table-layout: auto; }
+  .ccdf .bi-table th, .ccdf .bi-table td { padding: 5px 4px; }
+  .ccdf .bi-table th { font-size: 0.74rem; line-height: 1.15; white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; }
+  /* check-box columns: as narrow as their longest word ("Release", "Housing") */
+  .ccdf .bi-table th.bi-col-flag { width: 1%; min-width: 0; padding-left: 3px; padding-right: 3px; }
+  .ccdf .bi-table td.bi-flag { padding-left: 2px; padding-right: 2px; }
+  .ccdf .bi-table td.bi-flag input[type=checkbox] { width: 17px; height: 17px; margin: 0; }
+  .ccdf .bi-table .bi-col-handle, .ccdf .bi-table td.bi-handle { width: 14px; padding-left: 2px; padding-right: 2px; }
+  /* names wrap instead of widening the table */
+  .ccdf .bi-name { min-width: 0; }
+  .ccdf .bi-table td.bi-name, .ccdf .bi-table td.bi-number { white-space: normal; overflow-wrap: anywhere; }
+  .ccdf .bi-table .bi-edit, .ccdf .bi-table .bi-edit:hover { padding: 0 1px; margin-left: 2px; font-size: 0.7rem !important; }
+  .ccdf .bi-table .bi-col-number { white-space: normal; }
+  /* small dropdowns */
+  .ccdf .bi-table select { font-size: 0.76rem !important; padding: 2px 1px !important; height: auto; min-height: 26px; background-position: right 2px center; }
+  .ccdf .bi-cell select { width: 78px; min-width: 0; max-width: 78px; }
+  .ccdf .bi-type select { width: 66px; min-width: 0; }
+  .ccdf .bi-sex select { width: 42px; min-width: 0; }
+  /* time in system: date + time, then elapsed; tags wrap */
+  .ccdf .bi-table .bi-col-time { width: 1%; min-width: 0; }
+  .ccdf .bi-table td.bi-time { min-width: 96px; max-width: 150px; white-space: normal; }
+  .ccdf .bi-table td.bi-time .bi-time-in, .ccdf .bi-table td.bi-time .bi-elapsed { white-space: nowrap; }
+  .ccdf .bi-table tbody td .bi-alert { font-size: 0.68rem !important; padding: 0 4px; }
+  .ccdf-bi .bi-watch-badge, .ccdf-bi .bi-watch-badge * { font-size: 0.68rem !important; }
+  .ccdf-bi .bi-watch-need { padding: 1px 5px; white-space: normal; text-align: left; }
+  .ccdf .bi-table td.bi-act { padding-left: 2px; padding-right: 2px; }
+  .ccdf .bi-table td.bi-act button { padding: 3px 7px !important; font-size: 0.74rem !important; }
+}
+/* Narrow windows (a small laptop, or the board in a side-by-side window): smaller still. */
+@media screen and (max-width: 1150px) {
+  .ccdf .bi-table th { font-size: 0.68rem; }
+  .ccdf .bi-table tbody td, .ccdf .bi-table tbody td * { font-size: 0.72rem; }
+  .ccdf .bi-table th, .ccdf .bi-table td { padding: 4px 2px; }
+  .ccdf .bi-cell select { width: 66px; max-width: 66px; }
+  .ccdf .bi-type select { width: 58px; }
+  .ccdf .bi-table td.bi-time { min-width: 84px; }
+}
+@media screen {
+  .ccdf .bi-table td.bi-number { white-space: nowrap; overflow-wrap: normal; }
+  .ccdf .bi-table td.bi-name { overflow-wrap: normal; word-break: normal; }
+  .ccdf .bi-table td.bi-name .bi-text { overflow-wrap: break-word; }
+  .ccdf .bi-type select { width: 74px; }
+  .ccdf-bi .bi-watch-badge, .ccdf-bi .bi-watch-badge .bi-check-info { white-space: normal; overflow-wrap: break-word; }
+}
+@media screen and (max-width: 1150px) {
+  .ccdf .bi-cell select { width: 76px; max-width: 76px; }
+  .ccdf .bi-type select { width: 70px; }
+  .ccdf .bi-table td.bi-name, .ccdf .bi-table td.bi-name * { font-size: 0.7rem !important; }
+}
+/* Auto-fit: the board adds these classes only when the table would otherwise be wider than the window. */
+@media screen {
+  .ccdf-bi.bi-tight .bi-table td.bi-name .bi-text { overflow-wrap: anywhere; }
+  .ccdf-bi.bi-tight .bi-table td.bi-number { white-space: normal; overflow-wrap: anywhere; }
+  .ccdf-bi.bi-tight .bi-table th, .ccdf-bi.bi-tight .bi-table td { padding: 3px 2px; }
+  .ccdf-bi.bi-tight .bi-table th { font-size: 0.66rem; }
+  .ccdf-bi.bi-tight .bi-table tbody td, .ccdf-bi.bi-tight .bi-table tbody td * { font-size: 0.68rem !important; }
+  .ccdf-bi.bi-tight .bi-table td.bi-time { min-width: 80px; max-width: 120px; }
+  .ccdf-bi.bi-tight .bi-table td.bi-flag input[type=checkbox] { width: 15px; height: 15px; }
+  .ccdf-bi.bi-tighter .bi-table .bi-edit { display: none; }                 /* pencils come back on hover */
+  .ccdf-bi.bi-tighter .bi-table td:hover .bi-edit { display: inline; }
+  .ccdf-bi.bi-tighter .bi-cell select { width: 64px; max-width: 64px; }
+  .ccdf-bi.bi-tighter .bi-type select { width: 60px; }
+  .ccdf-bi.bi-tighter .bi-sex select { width: 38px; }
+  .ccdf-bi.bi-tighter .bi-table th { font-size: 0.62rem; }
+  .ccdf-bi.bi-tighter .bi-table td.bi-act button { padding: 2px 4px !important; }
+}
+.ccdf .bi-time span.bi-watch-badge, .ccdf .bi-time span.bi-check-info { white-space: normal; overflow-wrap: break-word; }
+@media screen {
+  .ccdf .bi-table td.bi-time { min-width: 128px; max-width: 170px; }
+  .ccdf-bi.bi-tight .bi-table td.bi-time { min-width: 96px; max-width: 130px; }
+}
+
+/* ---------- name columns (1.11.3): never narrower than the name in them; spare width goes to the check boxes ---------- */
+@media screen {
+  .ccdf .bi-table th.bi-col-name, .ccdf .bi-table td.bi-name { width: 1%; white-space: nowrap !important; }
+  .ccdf .bi-table td.bi-name, .ccdf .bi-table td.bi-name .bi-text,
+  .ccdf-bi.bi-tight .bi-table td.bi-name .bi-text { overflow-wrap: normal !important; word-break: keep-all !important; white-space: nowrap !important; }
+  .ccdf .bi-table th.bi-col-name { padding-right: 18px; }
+  .ccdf .bi-table td.bi-name { padding-right: 18px; }
+  .ccdf .bi-table td.bi-name input.bi-name-input { min-width: 140px; }
+  /* the check-box columns share any spare width evenly */
+  .ccdf .bi-table th.bi-col-flag { width: auto; }
+  .ccdf-bi.bi-tight .bi-table td.bi-name, .ccdf-bi.bi-tight .bi-table th.bi-col-name { padding-right: 8px; }
+}
+@media screen {
+  /* Shrink-to-fit columns; the two name columns take a fair share of any spare width (and never less than the name). */
+  .ccdf .bi-table .bi-col-handle, .ccdf .bi-table td.bi-handle,
+  .ccdf .bi-table .bi-col-cell, .ccdf .bi-table td.bi-cell,
+  .ccdf .bi-table .bi-col-number, .ccdf .bi-table td.bi-number,
+  .ccdf .bi-table .bi-col-type, .ccdf .bi-table td.bi-type,
+  .ccdf .bi-table .bi-col-time,
+  .ccdf .bi-table .bi-col-sex, .ccdf .bi-table td.bi-sex,
+  .ccdf .bi-table .bi-col-act, .ccdf .bi-table td.bi-act { width: 1%; }
+  .ccdf .bi-table th.bi-col-name, .ccdf .bi-table td.bi-name { width: 13%; }
+  .ccdf .bi-table th.bi-col-flag, .ccdf .bi-table td.bi-flag { width: auto; }
+}
+@media screen {
+  .ccdf .bi-table td.bi-number, .ccdf-bi.bi-tight .bi-table td.bi-number { white-space: nowrap !important; overflow-wrap: normal !important; }
+}
+@media screen {
+  .ccdf-bi.bi-tightest .bi-table th { font-size: 0.6rem; }
+  .ccdf-bi.bi-tightest .bi-table tbody td, .ccdf-bi.bi-tightest .bi-table tbody td * { font-size: 0.64rem !important; }
+  .ccdf-bi.bi-tightest .bi-table th, .ccdf-bi.bi-tightest .bi-table td { padding: 2px 1px; }
+  .ccdf-bi.bi-tightest .bi-table th.bi-col-name, .ccdf-bi.bi-tightest .bi-table td.bi-name { padding-right: 4px; }
+  .ccdf-bi.bi-tightest .bi-table td.bi-time { min-width: 80px; }
+  .ccdf-bi.bi-tightest .bi-cell select { width: 58px; max-width: 58px; }
+  .ccdf-bi.bi-tightest .bi-type select { width: 54px; }
+  .ccdf-bi.bi-tightest .bi-table td.bi-flag input[type=checkbox] { width: 14px; height: 14px; }
+  .ccdf-bi.bi-tightest .bi-handle { font-size: 0.8rem !important; }
+}
+.ccdf .bi-table td.bi-cell select.bi-cell-colored, .ccdf .bi-add select.bi-cell-colored { font-weight: 700 !important; border-color: rgba(0,0,0,.35); }
+.ccdf .bi-table tr td.bi-cell select.bi-cell-colored, .ccdf .bi-table tr.bi-colored td.bi-cell select.bi-cell-colored, .ccdf .bi-add select.bi-cell-colored { background-color: var(--bi-cell-bg) !important; color: var(--bi-cell-fg) !important; }
+@media screen { .ccdf .bi-cell select { width: 88px; max-width: 88px; } }
+
+/* ---------- column widths set in Admin Panel > Booking Intake (1.13) ---------- */
+@media screen {
+  .ccdf .bi-table th.bi-col-act { font-size: 0.68rem; line-height: 1.1; text-align: center; white-space: normal; }
+  .ccdf .bi-table.bi-w-cell th.bi-col-cell, .ccdf .bi-table.bi-w-cell td.bi-cell { width: var(--bi-w-cell) !important; min-width: var(--bi-w-cell) !important; max-width: none !important; }
+  .ccdf .bi-table.bi-w-cell td.bi-cell select { width: 100% !important; max-width: none !important; }
+  .ccdf .bi-table.bi-w-last th.bi-col-last, .ccdf .bi-table.bi-w-last td.bi-last { width: var(--bi-w-last) !important; min-width: var(--bi-w-last) !important; }
+  .ccdf .bi-table.bi-w-first th.bi-col-first, .ccdf .bi-table.bi-w-first td.bi-first { width: var(--bi-w-first) !important; min-width: var(--bi-w-first) !important; }
+  .ccdf .bi-table.bi-w-number th.bi-col-number, .ccdf .bi-table.bi-w-number td.bi-number { width: var(--bi-w-number) !important; min-width: var(--bi-w-number) !important; }
+  .ccdf .bi-table.bi-w-type th.bi-col-type, .ccdf .bi-table.bi-w-type td.bi-type { width: var(--bi-w-type) !important; min-width: var(--bi-w-type) !important; }
+  .ccdf .bi-table.bi-w-type td.bi-type select { width: 100% !important; min-width: 0 !important; }
+  .ccdf .bi-table.bi-w-time th.bi-col-time, .ccdf .bi-table.bi-w-time td.bi-time { width: var(--bi-w-time) !important; min-width: var(--bi-w-time) !important; max-width: var(--bi-w-time) !important; }
+  .ccdf .bi-table.bi-w-sex th.bi-col-sex, .ccdf .bi-table.bi-w-sex td.bi-sex { width: var(--bi-w-sex) !important; min-width: var(--bi-w-sex) !important; }
+  .ccdf .bi-table.bi-w-sex td.bi-sex select { width: 100% !important; min-width: 0 !important; }
+  .ccdf .bi-table.bi-w-flags th.bi-col-flag, .ccdf .bi-table.bi-w-flags td.bi-flag { width: var(--bi-w-flags) !important; min-width: var(--bi-w-flags) !important; }
+  .ccdf .bi-table.bi-w-act th.bi-col-act, .ccdf .bi-table.bi-w-act td.bi-act { width: var(--bi-w-act) !important; min-width: var(--bi-w-act) !important; }
+}
+/* Clear from Board: button centered in its column (1.13.1) */
+.ccdf .bi-table td.bi-act, .ccdf .bi-table th.bi-col-act { text-align: center !important; }
+.ccdf .bi-table td.bi-act button { display: inline-block; margin: 0 auto; }
+.ccdf .bi-sort select#bi-sort { width: auto; min-width: 250px; padding: 5px 8px; font-size: 0.85rem; }
+
+/* View-only posts: the board without its controls. */
+.ccdf .bi-view-note { margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--border); border-left: 4px solid #475569; border-radius: 8px; background: var(--card-bg); }
+.ccdf .bi-view-badge { background: #475569; color: #fff; }
+.ccdf.bi-readonly .bi-col-handle, .ccdf.bi-readonly .bi-handle { display: none; }
+.ccdf.bi-readonly .bi-table select:disabled { opacity: 1; color: inherit; cursor: default; -webkit-appearance: none; appearance: none; background-image: none; padding-right: 6px; }
+.ccdf.bi-readonly .bi-table input[type=checkbox]:disabled { opacity: 1; cursor: default; }

@@ -1,0 +1,91 @@
+/* CCDF RHU Roster page */
+.ccdf .rr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ccdf .rr-head h3 { margin: 0; }
+.ccdf .rr-head h3 .rr-count { display: inline-block; font: inherit; font-weight: 700; color: #fff; background: #0f766e; border-radius: 6px; padding: 0 10px; margin-left: 6px; line-height: 1.5; }
+.ccdf .rr-head h3 .rr-count:empty { display: none; }
+.ccdf .roster-table td.rr-cell-colored { background: var(--rr-cell-bg) !important; color: var(--rr-cell-fg) !important; font-weight: 700; }
+@media print { .ccdf .rr-head h3 .rr-count { color: #000; background: none; border: 1px solid #000; } .ccdf .roster-table td.rr-cell-colored { background: none !important; color: #000 !important; } }
+.ccdf .roster-table td { vertical-align: top; }
+.ccdf .roster-table .rr-c { text-align: center; }
+.ccdf .roster-table tr.roster-overdue td { background: rgba(220, 38, 38, 0.12); }
+.ccdf .roster-table tr.roster-due td { background: rgba(245, 158, 11, 0.16); }
+.ccdf .roster-tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; background: #dc2626; color: #fff; white-space: nowrap; }
+.ccdf .roster-due .roster-tag { background: #f59e0b; color: #111827; }
+.ccdf .rr-check { font-size: 1.15rem; line-height: 1; }
+.ccdf .rr-updated { display: block; margin-top: 4px; font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+.ccdf .rr-actions { display: flex; flex-direction: column; gap: 6px; }
+.ccdf .rr-actions button { white-space: nowrap; }
+.ccdf .rr-release-btn, .ccdf .rr-release-btn:hover { background: #0f766e; color: #fff; }
+.ccdf .rr-sentenced { margin-top: 10px; }
+.ccdf .rr-booking-fix { margin-bottom: 14px; }
+@media print {
+  .ccdf .roster-table tr.roster-overdue td, .ccdf .roster-table tr.roster-due td { background: none; }
+  .ccdf .roster-tag { border: 1px solid #000; background: none; color: #000; }
+  .ccdf .rr-updated { color: #333; }
+}
+.ccdf.ccdf-rr .field-label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--text); }
+
+/* ---------- printed roster: landscape, date at top, 4 signature lines at the end ---------- */
+@media print {
+  @page { size: letter landscape; margin: 0.4in; }
+  .ccdf .rr-print-date { text-align: right; font-size: 1rem; margin-bottom: 4px; }
+  .ccdf .rr-print-header .print-head { margin-bottom: 12px; }
+  .ccdf .roster-table { width: 100%; table-layout: auto; }
+  .ccdf .roster-table th, .ccdf .roster-table td { padding: 4px 6px; }
+  .ccdf .table-wrap { overflow: visible !important; }
+  .ccdf .rr-sign { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 0.6in; row-gap: 0.45in; margin-top: 0.5in; break-inside: avoid; page-break-inside: avoid; }
+  .ccdf .rr-sign-row { display: flex; gap: 0.25in; height: 0.35in; align-items: flex-end; }
+  .ccdf .rr-sign-line { flex: 1; border-bottom: 1px solid #000; height: 100%; }
+  .ccdf .rr-sign-date { width: 1.4in; border-bottom: 1px solid #000; height: 100%; }
+  .ccdf .rr-sign-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-top: 3px; padding-right: 0.45in; }
+}
+
+/* ---------- roster columns ---------- */
+.ccdf .roster-table .rr-col-cell { width: 6%; }
+.ccdf .roster-table .rr-col-booking { width: 9%; }
+.ccdf .roster-table .rr-col-date { width: 9%; }
+.ccdf .roster-table .rr-col-status { width: 9%; }
+.ccdf .roster-table .rr-col-rec { width: 11%; }
+.ccdf .roster-table .rr-col-outcome { width: 16%; }
+.ccdf .rr-rec-select { min-width: 110px; padding: 6px 8px; }
+@media print {
+  .ccdf .roster-table td.rr-outcome { height: 0.45in; }
+  .ccdf .roster-table .rr-col-outcome { width: 20%; }
+  .ccdf .rr-rec .print-only { display: inline !important; font-weight: 700; }
+}
+.ccdf .roster-table .rr-col-days { width: 6%; }
+
+
+/* Same text size and weight as the logbook's Active Post History (headers unchanged). */
+.ccdf .roster-table tbody td,
+.ccdf .roster-table tbody td * { font-family: inherit; font-size: 0.8rem; font-weight: 400; color: var(--text); }
+.ccdf .roster-table tbody td .rr-updated { font-style: italic; color: var(--text-muted); }
+.ccdf .roster-table tbody td .rr-rec-select { font-size: 0.8rem; }
+.ccdf .roster-table tbody td .btn-small { font-size: 0.8rem; font-weight: 600; }
+.ccdf .roster-table tbody td.rr-c, .ccdf .roster-table th.rr-c { text-align: center; }
+@media print { .ccdf .rr-rec .print-only { font-weight: 400 !important; } .ccdf .roster-table tbody td .rr-updated { color: #333; } }
+/* keep the Edit / Release buttons inside the table on screen */
+.ccdf .roster-table .rr-col-act { width: 1%; }
+.ccdf .roster-table .rr-col-outcome { width: 12%; }
+.ccdf .roster-table tbody td .rr-actions .btn-small { padding: 5px 10px; min-width: 0; }
+.ccdf .roster-table th, .ccdf .roster-table td { padding: 8px; }
+.ccdf .rr-rec-select { min-width: 96px; }
+
+/* Recommendation for Review / Outcome of Review: "Release" and "Retain" to circle by hand */
+.ccdf .rr-choices { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ccdf .rr-choices span { padding: 2px 10px; white-space: nowrap; }
+.ccdf .roster-table .rr-col-rec, .ccdf .roster-table .rr-col-outcome { width: 9%; text-align: center; }
+@media print {
+  .ccdf .rr-choices { gap: 10px; padding: 2px 0; }
+  .ccdf .rr-sign { margin-top: 0.35in; row-gap: 0.35in; }
+}
+.ccdf .roster-table tbody td:first-child { white-space: nowrap; }
+.ccdf .roster-table .rr-home { display: block; margin-top: 3px; font-size: 0.72rem; font-weight: 600; opacity: .9; }
+
+/* Sort by Cell # or Inmate Name */
+.ccdf .rr-sort { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; margin: 0; }
+.ccdf .rr-sort select { width: auto; min-width: 150px; }
+.ccdf .roster-table th .rr-sort-head { all: unset; cursor: pointer; font: inherit; font-weight: 700; color: inherit; }
+.ccdf .roster-table th .rr-sort-head:hover, .ccdf .roster-table th .rr-sort-head:focus-visible { text-decoration: underline; }
+.ccdf .roster-table th .rr-sort-head.is-sorted { color: var(--primary, inherit); }
+@media print { .ccdf .rr-sort-mark { display: none; } }

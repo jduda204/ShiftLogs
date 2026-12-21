@@ -1,0 +1,20 @@
+/* CCDF Central Control on the Shift Log: STOP MOVEMENT / COUNT TIME pop-ups and the fence check pop-up. */
+.ccdf .cc-alert { z-index: 10050; }
+.ccdf .cc-alert .cc-alert-card { max-width: 640px; text-align: center; border-top: 10px solid #facc15; }   /* white border, yellow top band */
+.ccdf .cc-alert.is-count .cc-alert-card { border-top-color: #dc2626; }   /* red top band */
+.ccdf .cc-alert-head { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: 0.02em; margin: 4px 0 10px; color: #a16207; }
+.ccdf .cc-alert.is-count .cc-alert-head { color: #dc2626; }
+.ccdf .cc-alert-text { font-size: 1.25rem; font-weight: 700; line-height: 1.35; white-space: pre-wrap; }
+.ccdf .cc-alert-sub { margin-top: 6px; }
+.ccdf .cc-alert .modal-foot { justify-content: center; }
+.ccdf .cc-alert-ok, .ccdf .cc-alert-mute { font-size: 1.15rem; padding: 12px 28px; }
+.ccdf .cc-alert .modal-foot { gap: 12px; flex-wrap: wrap; }
+.ccdf .cc-alert.is-count .cc-alert-card { animation: cc-pulse 1s ease-in-out infinite; }
+@keyframes cc-pulse { 50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .ccdf .cc-alert.is-count .cc-alert-card { animation: none; } }
+
+/* Fence check pop-up */
+.ccdf .fence-card { max-width: 620px; }
+.ccdf .fence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.ccdf .fence-grid label { font-weight: 700; font-size: 0.85rem; }
+@media (max-width: 560px) { .ccdf .fence-grid { grid-template-columns: 1fr; } }

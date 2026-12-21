@@ -1,0 +1,25 @@
+{
+  "name": "CCDF Shift Logbook",
+  "stable": {
+    "version": "3.17.13",
+    "author": "Jim Duda",
+    "download_url": "https://jimduda.com/updates/ccdf-updates/Shift%20Logbook%20plugin%20%28v3.17.13%29.zip",
+    "sha256": "722df0263081e254c5dc067e4de4b8c3e06a21c584964250cc591d15e3407298",
+    "requires": "6.0",
+    "requires_php": "7.4",
+    "tested": "6.8",
+    "released": "2026-12-20",
+    "changelog": "<ul><li>Shift Logbook 3.17.13</li><li>Forms: same-name fields share their value (Acrobat style); Choices only for Dropdown.</li></ul>"
+  },
+  "test": {
+    "version": "3.17.13",
+    "author": "Jim Duda",
+    "download_url": "https://jimduda.com/updates/ccdf-updates/Shift%20Logbook%20plugin%20%28v3.17.13%29.zip",
+    "sha256": "722df0263081e254c5dc067e4de4b8c3e06a21c584964250cc591d15e3407298",
+    "requires": "6.0",
+    "requires_php": "7.4",
+    "tested": "6.8",
+    "released": "2026-12-20",
+    "changelog": "<ul><li>Shift Logbook 3.17.13</li><li>Forms: same-name fields share their value (Acrobat style); Choices only for Dropdown.</li></ul>"
+  }
+}

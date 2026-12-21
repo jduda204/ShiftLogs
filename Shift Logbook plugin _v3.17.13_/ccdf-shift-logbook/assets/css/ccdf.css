@@ -1,0 +1,572 @@
+/* =====================================================================
+   CCDF Shift Logbook - shared styles (officer app + admin panel)
+   Everything is scoped under .ccdf so the site theme / wp-admin are not affected.
+   Theme: .ccdf[data-theme="light|dark|auto"]; accent vars are injected inline.
+   ===================================================================== */
+
+.ccdf {
+  --ccdf-primary: #1e3a8a;
+  --ccdf-primary-hover: #1e40af;
+  --ccdf-primary-dark: #7aa2f7;
+  --primary: var(--ccdf-primary);
+  --primary-hover: var(--ccdf-primary-hover);
+  --on-primary: #ffffff;
+  --bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --subtle: #f1f5f9;
+  --subtle-2: #e2e8f0;
+  --input-bg: #ffffff;
+  --input-ro: #f1f5f9;
+  --secondary: #64748b;
+  --secondary-hover: #475569;
+  --ok: #0d9488;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --info: #0284c7;
+  --late-bg: #fff1f2;
+  --late-border: #fecdd3;
+  --late-text: #7f1d1d;
+  --late-strong: #991b1b;
+  --info-bg: #eff6ff;
+  --info-border: #93c5fd;
+  --info-text: #1e3a8a;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --success-border: #bbf7d0;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --error-border: #fca5a5;
+  --sup-bg: #dbeafe;
+  --sup-text: #1e40af;
+  --row-prev: #f8fafc;
+  --row-void: #fff7f7;
+  --red-text: #dc2626;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --radius: 10px;
+
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  padding: 20px;
+  text-align: left;
+}
+
+/* ---- dark palette ---- */
+.ccdf[data-theme="dark"] {
+  --primary: var(--ccdf-primary-dark);
+  --primary-hover: var(--ccdf-primary-dark);
+  --on-primary: #0b1220;
+  --bg: #0d1117;
+  --card-bg: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --subtle: #1c2330;
+  --subtle-2: #222b38;
+  --input-bg: #0d1117;
+  --input-ro: #1c2330;
+  --secondary: #374151;
+  --secondary-hover: #4b5563;
+  --late-bg: #2a1215;
+  --late-border: #7f1d1d;
+  --late-text: #fecaca;
+  --late-strong: #fca5a5;
+  --info-bg: #10203a;
+  --info-border: #1e3a8a;
+  --info-text: #bfdbfe;
+  --success-bg: #0f2a1d;
+  --success-text: #86efac;
+  --success-border: #166534;
+  --error-bg: #2a1215;
+  --error-text: #fca5a5;
+  --error-border: #7f1d1d;
+  --sup-bg: #10203a;
+  --sup-text: #93c5fd;
+  --row-prev: #11161d;
+  --row-void: #1f1416;
+  --red-text: #f87171;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+@media (prefers-color-scheme: dark) {
+  .ccdf[data-theme="auto"] {
+    --primary: var(--ccdf-primary-dark);
+    --primary-hover: var(--ccdf-primary-dark);
+    --on-primary: #0b1220;
+    --bg: #0d1117;
+    --card-bg: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --subtle: #1c2330;
+    --subtle-2: #222b38;
+    --input-bg: #0d1117;
+    --input-ro: #1c2330;
+    --secondary: #374151;
+    --secondary-hover: #4b5563;
+    --late-bg: #2a1215;
+    --late-border: #7f1d1d;
+    --late-text: #fecaca;
+    --late-strong: #fca5a5;
+    --info-bg: #10203a;
+    --info-border: #1e3a8a;
+    --info-text: #bfdbfe;
+    --success-bg: #0f2a1d;
+    --success-text: #86efac;
+    --success-border: #166534;
+    --error-bg: #2a1215;
+    --error-text: #fca5a5;
+    --error-border: #7f1d1d;
+    --sup-bg: #10203a;
+    --sup-text: #93c5fd;
+    --row-prev: #11161d;
+    --row-void: #1f1416;
+    --red-text: #f87171;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.ccdf *, .ccdf *::before, .ccdf *::after { box-sizing: border-box; }
+
+/* standalone page: the app owns the whole window */
+body.ccdf-standalone { margin: 0; padding: 0; }
+body.ccdf-standalone .ccdf { min-height: 100vh; }
+/* full-window page with the site header and/or footer around it */
+body.ccdf-framed .ccdf-main { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
+body.ccdf-framed .ccdf { min-height: 60vh; }
+
+.ccdf .container { width: 100%; max-width: 1000px; margin: 0 auto; padding-bottom: 50px; }
+.ccdf .container.wide { max-width: 1200px; }
+/* Keep site-theme / wp-admin / builder styles from reshaping the logbook
+   (wp-admin's .card has max-width:520px + margin-top; Bootstrap/Astra pad .container; themes underline links). */
+.ccdf .container { padding-left: 0; padding-right: 0; float: none; }
+.ccdf .card { max-width: none; min-width: 0; width: auto; margin-top: 0; position: static; }
+.ccdf a.btn, .ccdf a.btn:hover, .ccdf a.btn:focus, .ccdf .section-nav a, .ccdf .section-nav a:hover { text-decoration: none !important; }
+.ccdf p:empty { display: none; }
+.ccdf .nav-actions > *, .ccdf .row-actions > *, .ccdf .actions > * { margin-top: 0; margin-bottom: 0; }
+.ccdf .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.ccdf h1, .ccdf h2, .ccdf h3, .ccdf h4 { margin: 0 0 12px; color: var(--primary); font-family: inherit; font-weight: 700; line-height: 1.25; letter-spacing: normal; text-transform: none; }
+.ccdf h2 { font-size: 1.35rem; }
+.ccdf h3 { font-size: 1.2rem; }
+.ccdf h4 { font-size: 1.02rem; }
+.ccdf p { margin: 0 0 12px; }
+.ccdf a { color: var(--primary); }
+
+/* ---- forms ---- */
+.ccdf .form-group { margin-bottom: 16px; }
+.ccdf label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--text); }
+.ccdf input[type="text"], .ccdf input[type="time"], .ccdf input[type="search"], .ccdf input[type="number"], .ccdf input[type="email"], .ccdf input:not([type]), .ccdf select, .ccdf textarea {
+  width: 100%; max-width: none; padding: 10px; margin: 0; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 1rem; font-family: inherit; line-height: 1.3; color: var(--text); background: var(--input-bg); box-shadow: none; height: auto; min-height: 0;
+}
+.ccdf select { appearance: auto; }
+.ccdf input:focus, .ccdf select:focus, .ccdf textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+/* wp-admin (and some themes) recolour fields on hover/focus (e.g. ".wp-core-ui select:hover { color: #2271b1 }"),
+   which made text unreadable on the dark theme. Keep our colours in every state, with enough specificity to win. */
+.ccdf select, .ccdf select:hover, .ccdf select:focus, .ccdf select:active,
+.wp-core-ui .ccdf select, .wp-core-ui .ccdf select:hover, .wp-core-ui .ccdf select:focus, .wp-core-ui .ccdf select:active,
+.ccdf input[type="text"]:hover, .ccdf input[type="time"]:hover, .ccdf input[type="date"]:hover, .ccdf input[type="search"]:hover, .ccdf input[type="number"]:hover, .ccdf input[type="email"]:hover, .ccdf textarea:hover,
+.wp-core-ui .ccdf input[type="text"]:focus, .wp-core-ui .ccdf input[type="time"]:focus, .wp-core-ui .ccdf textarea:focus {
+  color: var(--text);
+  background-color: var(--input-bg);
+  box-shadow: none;
+}
+.ccdf input[readonly]:hover, .wp-core-ui .ccdf input[readonly]:focus { background-color: var(--input-ro); color: var(--text-muted); }
+.ccdf select option { color: var(--text); background-color: var(--input-bg); }
+/* wp-admin draws its own dark arrow image on selects; use the browser's arrow so it shows on dark backgrounds too. */
+.wp-core-ui .ccdf select { background-image: none; appearance: auto; -webkit-appearance: menulist; padding-right: 10px; min-height: 0; line-height: 1.3; max-width: 100%; }
+.ccdf[data-theme="dark"] select, .ccdf[data-theme="dark"] input { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { .ccdf[data-theme="auto"] select, .ccdf[data-theme="auto"] input { color-scheme: dark; } }
+.ccdf input[readonly] { background: var(--input-ro); color: var(--text-muted); cursor: not-allowed; }
+.ccdf input::placeholder, .ccdf textarea::placeholder { color: var(--text-muted); opacity: 0.85; }
+.ccdf .check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.ccdf .check input { width: auto; margin: 0; }
+.ccdf small { font-size: 0.8rem; }
+
+/* ---- buttons ---- */
+.ccdf button, .ccdf .btn {
+  background: var(--primary); color: var(--on-primary); border: none; padding: 10px 20px; border-radius: 6px;
+  font-size: 1rem; font-family: inherit; font-weight: 600; line-height: 1.3; cursor: pointer; text-decoration: none;
+  display: inline-block; text-transform: none; letter-spacing: normal; box-shadow: none; min-height: 0; width: auto;
+}
+.ccdf button:hover, .ccdf .btn:hover { background: var(--primary-hover); color: var(--on-primary); }
+.ccdf button:disabled { opacity: 0.5; cursor: not-allowed; }
+.ccdf .btn-secondary { background: var(--secondary); color: #fff; padding: 10px 16px; }
+.ccdf .btn-secondary:hover { background: var(--secondary-hover); color: #fff; }
+.ccdf .btn-success { background: var(--ok); color: #fff; }
+.ccdf .btn-success:hover { background: var(--ok); color: #fff; filter: brightness(1.1); }
+.ccdf .btn-danger-logout, .ccdf a.btn-danger-logout:visited { background: var(--secondary); color: #fff !important; padding: 10px 16px; }   /* same as Keep awake */
+.ccdf .btn-danger-logout:hover, .ccdf .btn-danger-logout:focus { background: var(--secondary-hover); color: #fff !important; }
+.ccdf .btn-edit { background: var(--info); color: #fff; padding: 6px 12px; font-size: 0.85rem; }
+.ccdf .btn-danger { background: var(--warn); color: #fff; padding: 6px 12px; font-size: 0.85rem; }
+.ccdf .btn-delete { background: var(--danger); color: #fff; padding: 6px 12px; font-size: 0.85rem; }
+.ccdf .btn-ok { background: var(--ok); color: #fff; padding: 6px 12px; font-size: 0.85rem; }
+.ccdf .btn-edit:hover, .ccdf .btn-danger:hover, .ccdf .btn-delete:hover, .ccdf .btn-ok:hover { color: #fff; filter: brightness(1.1); }
+.ccdf .btn-edit:hover { background: var(--info); } .ccdf .btn-danger:hover { background: var(--warn); }
+.ccdf .btn-delete:hover { background: var(--danger); } .ccdf .btn-ok:hover { background: var(--ok); }
+.ccdf .btn-small { padding: 6px 12px; font-size: 0.85rem; }
+.ccdf .btn-move { background: var(--secondary); color: #fff; padding: 5px 8px; font-size: 0.8rem; }
+
+/* ---- layout ---- */
+.ccdf .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ccdf .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ccdf .grid-add { display: grid; grid-template-columns: 2fr 1fr auto; gap: 16px; align-items: end; }
+.ccdf .grid-add-1 { display: grid; grid-template-columns: 3fr auto; gap: 16px; align-items: end; }
+.ccdf .grid-shift { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+.ccdf .grid-4f { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 16px; }
+.ccdf .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 24px; margin-bottom: 15px; }
+.ccdf .nav-user { font-weight: 700; font-size: 1.1rem; }
+.ccdf .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ccdf .tab-bar { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
+.ccdf .facility-clock { margin-left: auto; align-self: stretch; display: flex; align-items: center; padding: 0 6px; font-size: 1.9rem; line-height: 1; font-weight: 800; letter-spacing: 0.06em; color: var(--text); white-space: nowrap; gap: 0.3em; }
+.ccdf .facility-clock .fc-label, .ccdf .facility-clock .fc-unit { font-weight: 400; }
+.ccdf .facility-clock .fc-time { font-weight: 800; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.ccdf .tab-btn { background: var(--subtle-2); color: var(--text); padding: 10px 20px; border-radius: 6px; }
+.ccdf .tab-btn:hover { background: var(--border); color: var(--text); }
+.ccdf .tab-btn.active, .ccdf .tab-btn.active:hover { background: var(--primary); color: var(--on-primary); }
+.ccdf .badge-role, .ccdf .badge { background: var(--success-bg); color: var(--success-text); padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.ccdf .badge.off { background: var(--subtle-2); color: var(--text-muted); }
+.ccdf .badge.sup { background: var(--sup-bg); color: var(--sup-text); }
+.ccdf .active-post-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--card-bg); padding: 12px 20px; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 20px; font-size: 0.95rem; }
+.ccdf .quick-actions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ccdf .quick-btn { display: inline-block; background: var(--subtle-2); color: var(--text); padding: 8px 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; font-weight: 600; line-height: 1.3; font-family: inherit; }
+.ccdf .quick-btn:hover { background: var(--border); color: var(--text); }
+.ccdf .quick-btn.danger { background: var(--late-bg); color: var(--late-strong); border-color: var(--late-border); }
+.ccdf .quick-btn.colored, .ccdf .quick-btn.colored:hover { background: var(--qa-bg); color: var(--qa-fg); border-color: var(--qa-bg); }
+.ccdf .quick-btn.colored:hover { filter: brightness(1.12); }
+.ccdf .qa-sample { display: inline-block; cursor: default; white-space: nowrap; }
+.ccdf .field-label-plain { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+.ccdf .swatches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ccdf .swatch { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; box-shadow: inset 0 0 0 2px var(--card-bg); }
+.ccdf .swatch:hover { filter: brightness(1.1); }
+.ccdf .swatch.on { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ccdf .swatch-default, .ccdf .swatch-default:hover { background: var(--subtle-2); color: var(--text); font-size: 0.72rem; font-weight: 700; }
+.ccdf .swatch-custom { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 10px 3px 4px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.ccdf .swatch-custom.on { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ccdf .swatch-custom input[type=color] { width: 26px; height: 26px; padding: 0; border: none; border-radius: 50%; background: none; cursor: pointer; }
+.ccdf .qa-preview-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.ccdf .qa-preview { display: inline-block; cursor: default; }
+.ccdf .late-entry-box { background: var(--late-bg); border: 1px solid var(--late-border); padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+.ccdf .late-entry-box label { color: var(--late-strong); }
+.ccdf .late-entry-box small { color: var(--late-text); display: block; margin-top: 4px; }
+.ccdf .info-box { background: var(--info-bg); border: 1px solid var(--info-border); padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+.ccdf .info-box > strong { display: block; margin-bottom: 8px; color: var(--info-text); }
+.ccdf .late-entry-box > .box-title { display: block; margin-bottom: 10px; color: var(--late-strong); }
+.ccdf .field-label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--late-strong); }
+.ccdf fieldset.qa-posts { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 0 0 16px; }
+.ccdf fieldset.qa-posts legend { font-weight: 600; font-size: 0.9rem; padding: 0 6px; color: var(--text); }
+.ccdf .qa-posts-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.ccdf .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 16px; }
+.ccdf .check-grid .check-group { grid-column: 1 / -1; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); margin-top: 6px; }
+.ccdf .check-grid .check { margin: 0; font-weight: 500; }
+.ccdf .check-grid .check input { width: 17px; height: 17px; }
+.ccdf select:disabled { opacity: 0.75; cursor: not-allowed; background: var(--input-bg); color: var(--text); }
+.ccdf .check-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.ccdf .check-row .check { margin: 0; color: var(--text); font-weight: 600; }
+.ccdf .check-row .check input { width: 18px; height: 18px; accent-color: var(--danger); }
+.ccdf .check-row #rhu_other { flex: 1 1 220px; width: auto; }
+.ccdf .input-pair { display: flex; gap: 8px; align-items: stretch; }
+.ccdf .input-pair input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.ccdf .input-pair input[type="date"] { flex: 0 0 auto; width: auto; }
+.ccdf .release-pair { align-items: center; }
+.ccdf .release-pair .tbd-check { margin: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--input-bg); color: var(--text); white-space: nowrap; cursor: pointer; }
+.ccdf .release-pair .tbd-check input { width: 18px; height: 18px; accent-color: var(--danger); }
+.ccdf .release-pair input[type="date"] { flex: 1 1 auto; width: auto; }
+.ccdf input[type="date"]:disabled { opacity: 0.45; cursor: not-allowed; }
+.ccdf input[type="date"] { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; font-family: inherit; color: var(--text); background: var(--input-bg); }
+.ccdf .sos-table th.rhu-title { background: #f3d6d6 !important; color: #7f1d1d !important; font-weight: 700; }
+.ccdf .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 1px; }
+.ccdf .hidden { display: none !important; }
+.ccdf .muted { color: var(--text-muted); font-size: 0.85rem; }
+.ccdf .ccdf-pre { white-space: pre-wrap; }
+.ccdf .row-actions { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+
+/* ---- theme toggle ---- */
+.ccdf .theme-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; background: var(--subtle); }
+.ccdf .theme-seg button { background: transparent; color: var(--text-muted); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; }
+.ccdf .theme-seg button:hover { background: var(--subtle-2); color: var(--text); }
+.ccdf .theme-seg button.on, .ccdf .theme-seg button.on:hover { background: var(--primary); color: var(--on-primary); }
+
+/* ---- tables ---- */
+.ccdf table { width: 100%; border-collapse: collapse; margin: 16px 0 0; background: transparent; border: none; font-size: 0.95rem; }
+.ccdf th, .ccdf td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; color: var(--text); background: transparent; }
+.ccdf th { background: var(--subtle); font-weight: 700; }
+.ccdf .table-wrap { width: 100%; overflow-x: auto; }
+.ccdf tr.prev-day td { background: var(--row-prev); }
+.ccdf tr.inactive td { background: var(--subtle); color: var(--text-muted); }
+.ccdf tr.voided-row td { background: var(--row-void); }
+.ccdf tr.draggable-row { cursor: grab; }
+.ccdf tr.dragging { opacity: 0.4; }
+.ccdf td.middle, .ccdf .middle td { vertical-align: middle; }
+.ccdf .struck { text-decoration: line-through; color: var(--text-muted); }
+.ccdf .void-note { font-weight: 700; color: var(--late-strong); font-size: 0.8rem; margin-top: 4px; text-decoration: none; }
+.ccdf .red-text { color: var(--red-text) !important; }
+.ccdf .sos-table { border-collapse: collapse; width: 100%; margin: 2px 0 4px; font-size: 0.9rem; white-space: normal; }
+.ccdf .sos-table th, .ccdf .sos-table td { border: 1px solid #000 !important; padding: 3px 8px !important; color: #000 !important; text-align: left; }
+.ccdf .sos-table th.sos-title { background: #ececec !important; text-align: center; font-weight: 400; }
+.ccdf .sos-table td.sos-label { background: #dcdcdc !important; width: 34%; }
+.ccdf .sos-table td.sos-val { background: #f6f6f6 !important; }
+
+/* ---- alerts / notices ---- */
+.ccdf .alert-success { background: var(--success-bg); color: var(--success-text); padding: 12px; border-radius: 6px; margin-bottom: 16px; border: 1px solid var(--success-border); font-weight: 600; }
+.ccdf .alert-error { background: var(--error-bg); color: var(--error-text); padding: 12px; border-radius: 6px; margin-bottom: 16px; border: 1px solid var(--error-border); font-weight: 600; }
+.ccdf .ccdf-notice { position: sticky; top: 8px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin: 0 0 15px; border-radius: var(--radius); border: 1px solid; font-weight: 600; box-shadow: var(--shadow); }
+.ccdf .ccdf-notice.is-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+.ccdf .ccdf-notice.is-error { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
+.ccdf .ccdf-notice-text { flex: 1 1 auto; }
+.ccdf .ccdf-notice-close, .ccdf .ccdf-notice-close:hover { background: none; color: inherit; padding: 0 6px; font-size: 1.4rem; line-height: 1; opacity: .7; }
+.ccdf .ccdf-notice-close:hover { opacity: 1; }
+.ccdf .ccdf-notice.flash { animation: ccdf-flash .5s ease-out; }
+@keyframes ccdf-flash { from { transform: translateY(-6px); opacity: .3; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ccdf .ccdf-notice.flash { animation: none; } }
+.ccdf .ccdf-toast { position: fixed; right: 20px; bottom: 20px; z-index: 100000; max-width: 420px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
+/* ---- notice page (login / pending) ---- */
+.ccdf .notice-card { max-width: 560px; margin: 40px auto; text-align: center; }
+
+/* ---- admin panel ---- */
+.ccdf .admin-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; max-width: 1600px; }
+.ccdf .admin-main { min-width: 0; }
+.ccdf .admin-main > .card:first-child, .ccdf .admin-main > .alert-success:first-child, .ccdf .admin-main > .alert-error:first-child { margin-top: 0; }
+.ccdf .admin-side { position: sticky; top: 52px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.ccdf .admin-brand { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.ccdf .admin-mark { width: 38px; height: 38px; border-radius: 8px; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-weight: 800; }
+.ccdf .admin-brand-t { font-weight: 700; }
+.ccdf .admin-brand-s { font-size: 0.75rem; color: var(--text-muted); }
+.ccdf .section-nav { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.ccdf .section-nav a { display: block; padding: 9px 12px; border-radius: 6px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+.ccdf .section-nav a:hover { background: var(--subtle-2); }
+.ccdf .section-nav a.active { background: var(--primary); color: var(--on-primary); }
+.ccdf .admin-side .btn-secondary { display: block; text-align: center; margin-top: 6px; }
+.ccdf .actions { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+.ccdf .actions button, .ccdf .actions .btn { white-space: nowrap; }
+.ccdf .actions form, .ccdf .inline-form { margin: 0; }
+.ccdf .inline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ccdf .inline-form select { width: auto; padding: 6px; }
+.ccdf .pager { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 16px; }
+.ccdf .audit-pre { margin: 6px 0 0; padding: 8px; background: var(--subtle); color: var(--text); border-radius: 4px; white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; }
+.ccdf details > summary { cursor: pointer; }
+.ccdf .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: flex; justify-content: center; align-items: center; z-index: 100000; padding: 16px; }
+.ccdf .modal-card { background: var(--card-bg); color: var(--text); width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 24px; border-radius: var(--radius); position: relative;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 24px 60px -12px rgba(0, 0, 0, 0.75); }   /* every pop-up: thin white border, stands out from the dimmed page */
+.ccdf .modal-close { position: absolute; top: 10px; right: 14px; font-size: 1.5rem; color: var(--text-muted); background: none; padding: 0 6px; }
+.ccdf .modal-close:hover { background: none; color: var(--text); }
+.ccdf .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.ccdf .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; margin: 6px 0 0; }
+.ccdf .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ccdf .switch-track { width: 36px; height: 20px; border-radius: 999px; background: var(--border); position: relative; transition: background .15s; }
+.ccdf .switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.ccdf .switch input:checked + .switch-track { background: var(--ok); }
+.ccdf .switch input:checked + .switch-track::after { transform: translateX(16px); }
+.ccdf .switch input:focus-visible + .switch-track { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ccdf #btn-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 900; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+
+/* wp-admin: the panel sits inside #wpcontent */
+.wp-admin .ccdf.ccdf-in-wpadmin { margin: 10px 20px 0 0; border-radius: var(--radius); }
+
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+  .ccdf .admin-shell { grid-template-columns: 1fr; }
+  .ccdf .admin-side { position: static; }
+  .ccdf .section-nav { flex-direction: row; flex-wrap: wrap; }
+  .ccdf .grid-4f { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .ccdf { padding: 10px; }
+  .ccdf .card { padding: 16px; }
+  .ccdf .grid-2, .ccdf .grid-3, .ccdf .grid-add, .ccdf .grid-add-1, .ccdf .grid-shift, .ccdf .grid-4f { grid-template-columns: 1fr; }
+  .ccdf .nav-bar { padding: 12px 16px; }
+}
+
+/* ---- print: always black on white ---- */
+.ccdf .print-only { display: none; }
+@page { size: letter portrait; margin: 0.5in; }
+@media print {
+  /* Printouts are always black on white, even when the page is in Dark or Auto theme. */
+  .ccdf, .ccdf[data-theme] { --input-bg: #fff; --input-ro: #fff; --primary: #1e3a8a; --text: #000; --text-muted: #333; --border: #000; --card-bg: #fff; --bg: #fff; --subtle: #e2e8f0; --red-text: #dc2626; --row-prev: #fff; --row-void: #fff; --late-strong: #991b1b;
+          background: #fff !important; color: #000; padding: 0; }
+  .ccdf * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* When the logbook sits inside a site theme, hide everything else on the page. */
+  body.ccdf-print-scope * { visibility: hidden; }
+  body.ccdf-print-scope .ccdf, body.ccdf-print-scope .ccdf * { visibility: visible; }
+  body.ccdf-print-scope .ccdf { position: absolute; left: 0; top: 0; width: 100%; }
+  .ccdf .no-print, .ccdf .nav-bar, .ccdf .tab-bar, .ccdf #setup-card, .ccdf .active-post-banner, .ccdf #tab-logging,
+  .ccdf .admin-side, .ccdf .alert-success, .ccdf .alert-error, .ccdf .modal-overlay { display: none !important; }
+  .ccdf .print-only { display: block !important; }
+  .ccdf table.print-only { display: table !important; }
+  .ccdf #tab-history .screen-only { display: none !important; }
+  .ccdf .admin-shell { display: block; }
+  .ccdf .card { border: none; box-shadow: none; padding: 0; margin: 0; }
+  .ccdf .container { max-width: 100%; padding: 0; }
+  .ccdf .print-meta { font-size: 0.95rem; margin: 0 0 14px; }
+  .ccdf .print-head { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 18px; }
+  .ccdf .print-head .facility { font-size: 1.45rem; font-weight: 700; color: #1e3a8a; letter-spacing: 0.3px; }
+  .ccdf .print-head .doc-title { font-size: 1.05rem; font-weight: 700; color: #1e3a8a; margin-top: 4px; }
+  .ccdf .print-head .print-meta { font-size: 0.8rem; margin-top: 8px; font-weight: 400; color: #000; }
+  .ccdf table { font-size: 0.85rem; margin-top: 0; }
+  .ccdf th { background: #e2e8f0 !important; }
+  .ccdf thead { display: table-header-group; }
+  .ccdf tr { break-inside: avoid; page-break-inside: avoid; }
+  .ccdf .print-sign { display: flex !important; justify-content: space-between; gap: 40px; margin-top: 48px; break-inside: avoid; }
+  .ccdf .print-sign > div { flex: 1; font-weight: 700; font-size: 0.9rem; }
+  .ccdf .print-sign .line { border-top: 1px solid #000; margin-bottom: 4px; height: 0; }
+  .ccdf details > summary { display: none; }
+  .ccdf details { display: block; }
+  .ccdf details > .audit-pre { display: block; background: none; padding: 0; }
+  #wpadminbar, #adminmenumain, #wpfooter, .notice, .update-nag { display: none !important; }
+  .wp-admin #wpcontent { margin-left: 0 !important; padding: 0 !important; }
+}
+
+/* Log time: read-only, set from the facility clock (placed last so it wins over the generic readonly style). */
+.ccdf input.locked-time, .ccdf input.locked-time:hover, .ccdf input.locked-time:focus, .wp-core-ui .ccdf input.locked-time:focus { background: var(--input-bg); color: var(--text); font-family: inherit; font-weight: 400; font-size: 1rem; letter-spacing: normal; cursor: not-allowed; opacity: 0.75; outline: none; box-shadow: none; }   /* looks like the locked Category list */
+
+.ccdf .ccdf-version { text-align: center; font-size: 0.72rem; color: var(--text-muted); opacity: .7; margin: 8px 0 0; }
+
+/* Active Post History: every cell's text uses the same font, size, weight and color as "Logged By".
+   Column headers are not changed. Highlights (late entry / PREA in red, voided entries) are kept. */
+.ccdf #tab-history tbody td,
+.ccdf #tab-history tbody td * { font-family: inherit; font-size: 0.8rem; font-weight: 400; color: var(--text); }
+.ccdf #tab-history tbody td .sos-table th,
+.ccdf #tab-history tbody td .sos-table td { font-size: 0.8rem; font-weight: 400; color: #000 !important; }
+.ccdf #tab-history tbody td .red-text, .ccdf #tab-history tbody td .red-text * { color: var(--red-text); }
+.ccdf #tab-history tbody td .struck { color: var(--text-muted); }
+.ccdf #tab-history tbody td .void-note { color: var(--late-strong); }
+
+/* Admin Panel: Edit / Deactivate / Activate / Delete / Void / Restore all the same width. */
+.ccdf .actions .btn-edit, .ccdf .actions .btn-danger, .ccdf .actions .btn-ok, .ccdf .actions .btn-delete,
+.ccdf .actions form > button { min-width: 118px; text-align: center; justify-content: center; }
+.ccdf .actions form { display: inline-flex; }
+/* Users & Roles: Profile and Delete side by side, the same size. */
+.ccdf .actions .act-btn { min-width: 118px; padding: 6px 12px; font-size: 0.85rem; line-height: 1.3; border: 0; display: inline-flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; }
+
+/* Entry screen top bar: Keep awake / Admin Panel / Log Out are exactly as tall as the Light/Dark/Auto selector. */
+.ccdf .nav-actions { align-items: center; }
+.ccdf .theme-seg { height: 34px; box-sizing: border-box; align-items: center; }
+.ccdf .nav-actions .nav-btn { height: 34px; box-sizing: border-box; padding: 0 14px; font-size: 0.85rem; line-height: 1; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ccdf .nav-actions .nav-btn .nav-icon { flex: 0 0 auto; display: block; }
+
+/* Change Post: text and icon centered vertically and horizontally. */
+.ccdf #btn-change-post { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; font-size: 0.85rem; line-height: 1; text-align: center; white-space: nowrap; }
+
+/* Admin Panel button: dark navy with a white gear; Change Post gear contrasts with its grey button. */
+.ccdf .btn-admin-panel, .ccdf a.btn-admin-panel:visited { background: #172554; color: #fff !important; }
+.ccdf .btn-admin-panel:hover, .ccdf .btn-admin-panel:focus { background: #1e3a8a; color: #fff !important; }
+.ccdf[data-theme="dark"] .btn-admin-panel { box-shadow: inset 0 0 0 1px #3b4f8a; }
+@media (prefers-color-scheme: dark) { .ccdf[data-theme="auto"] .btn-admin-panel { box-shadow: inset 0 0 0 1px #3b4f8a; } }
+.ccdf .gear-icon { color: #fff; flex: 0 0 auto; display: block; }
+.ccdf #btn-change-post .gear-icon { width: 15px; height: 15px; }
+
+/* Whole page one color: wrappers of the logbook take its background (set by the scripts). */
+.ccdf-bg-host { background-color: var(--ccdf-page-bg) !important; background-image: none !important; }
+@media print { .ccdf-bg-host { background: #fff !important; } }
+.wp-admin .ccdf.ccdf-in-wpadmin { border-radius: 0; }
+
+/* Log Time and Category fields: identical height. */
+.ccdf #entry_time, .ccdf #category { height: 44px; min-height: 44px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; line-height: 42px; vertical-align: middle; }
+
+/* Admin Control: the left menu stays fixed in place while the page scrolls.
+   position:fixed (not sticky) so it also holds when a theme/plugin sets overflow on the page.
+   Without left/right it stays in its own column; the main area keeps column 2. */
+@media (min-width: 901px) {
+  .ccdf .admin-shell { grid-template-columns: 220px minmax(0, 1fr); }
+  .ccdf .admin-shell > .admin-main { grid-column: 2; grid-row: 1; }
+  .ccdf .admin-shell > .admin-side {
+    position: fixed; width: 220px; box-sizing: border-box; z-index: 50;
+    top: var(--ccdf-side-top, calc(var(--wp-admin--admin-bar--height, 0px) + 20px));
+    max-height: calc(100vh - var(--ccdf-side-top, calc(var(--wp-admin--admin-bar--height, 0px) + 20px)) - 20px); overflow-y: auto;
+  }
+}
+
+/* ---------- Backups (Admin Panel) ---------- */
+.ccdf .backup-status { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); line-height: 1.7; }
+.ccdf .backup-status.is-ok { border-left: 4px solid #16a34a; }
+.ccdf .backup-status.is-bad { border-left: 4px solid #dc2626; }
+.ccdf details summary { cursor: pointer; }
+
+/* ---------- Entries kept on the device (offline queue) ---------- */
+.ccdf .ccdf-notice.is-warn { background: #fef3c7; color: #78350f; border-color: #f59e0b; }
+.ccdf[data-theme="dark"] .ccdf-notice.is-warn { background: #3b2a06; color: #fde68a; border-color: #b45309; }
+.ccdf .queue-pill, .ccdf .queue-pill:hover { background: #f59e0b; color: #111827; border: none; font-weight: 700; }
+.ccdf .queue-failed { border: 1px solid var(--error-border); background: var(--error-bg); color: var(--error-text); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 16px; }
+.ccdf .queue-failed ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.ccdf .queue-failed li { border-top: 1px solid var(--error-border); padding: 10px 0; display: grid; gap: 6px; }
+.ccdf .queue-failed li .ccdf-pre { white-space: pre-wrap; color: var(--text); }
+.ccdf .queue-failed li button { justify-self: start; }
+.ccdf .offline-note { margin-top: 6px; font-size: 0.75rem; font-style: italic; color: #b45309; }
+.ccdf[data-theme="dark"] .offline-note { color: #fbbf24; }
+.ccdf tr.pending-row td { background: rgba(245, 158, 11, 0.10); }
+@media print { .ccdf tr.pending-row { display: none; } }
+@media (prefers-color-scheme: dark) {
+  .ccdf[data-theme="auto"] .ccdf-notice.is-warn { background: #3b2a06; color: #fde68a; border-color: #b45309; }
+  .ccdf[data-theme="auto"] .offline-note { color: #fbbf24; }
+}
+
+/* ---------- RHU RELEASE entries (shown in history/overview; the form is in the RHU Roster add-on) ---------- */
+.ccdf .sos-table th.rhu-release-title { background: #ccebe7 !important; color: #134e4a !important; font-weight: 700; }
+.ccdf .sos-table th.rhu-update-title { background: #e0e7ff !important; color: #1e3a8a !important; font-weight: 700; }
+.ccdf .sos-table th.addon-title { background: #fef3c7 !important; color: #78350f !important; font-weight: 700; }
+
+/* Add-on module settings sections in the Admin Panel */
+.ccdf .addon-settings h4 { margin: 22px 0 6px; }
+.ccdf .addon-settings .bi-hours { width: 80px; padding: 6px 8px; display: inline-block; }
+.ccdf .addon-settings .bi-colors .check { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.ccdf .addon-settings input[type=color] { width: 44px; height: 28px; padding: 0 2px; border: 1px solid var(--border); border-radius: 4px; background: var(--input-bg); }
+.ccdf .addon-settings .field-label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--text); }
+.ccdf .addon-settings table.addon-cols td { vertical-align: middle; }
+.ccdf .addon-settings .sv-list { max-height: 420px; overflow-y: auto; }
+.ccdf .addon-settings .bi-cols-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; }
+.ccdf .addon-settings .bi-cols-head h4 { margin: 0; }
+.ccdf .addon-settings .bi-col-drag { cursor: grab; text-align: center; color: var(--text-muted); font-size: 1.1rem; touch-action: none; user-select: none; }
+.ccdf .addon-settings tr.bi-col-dragging td { background: var(--subtle); }
+.ccdf .addon-settings .bi-col-color { white-space: nowrap; }
+.ccdf .addon-settings .bi-col-color .check { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px 0 0; font-weight: 400; }
+.ccdf .addon-settings input[type=color]:disabled { opacity: .35; }
+.ccdf .addon-settings .bi-col-btns { white-space: nowrap; text-align: right; }
+.ccdf .addon-settings .bi-col-btns > * { margin-left: 4px; }
+.ccdf .addon-settings .bi-col-btns .btn-danger { min-width: 0 !important; }
+.ccdf .addon-settings table.addon-cols select { min-width: 280px; }
+.ccdf .addon-settings .bi-col-group { min-width: 140px; }
+
+/* Log entry headers: every header is the normal gray with black text; add-on alerts are red (white text) or yellow (black text). */
+.ccdf .sos-table th.rhu-title, .ccdf .sos-table th.rhu-release-title, .ccdf .sos-table th.rhu-update-title, .ccdf .sos-table th.addon-title {
+  background: #e5e7eb !important; color: #000 !important; font-weight: 700;
+}
+.ccdf .sos-table th.sos-title { color: #000 !important; }
+.ccdf .sos-table th.addon-title.hdr-red { background: #dc2626 !important; color: #fff !important; }
+.ccdf .sos-table th.addon-title.hdr-yellow { background: #facc15 !important; color: #000 !important; }
+@media print { .ccdf .sos-table th.hdr-red, .ccdf .sos-table th.hdr-yellow { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.ccdf #tab-history tbody td .sos-table th.hdr-red, .ccdf #tab-overview tbody td .sos-table th.hdr-red, .ccdf #print-table tbody td .sos-table th.hdr-red,
+.ccdf .admin-main .sos-table th.hdr-red { color: #fff !important; }
+.ccdf #tab-history tbody td .sos-table th.hdr-yellow, .ccdf #tab-overview tbody td .sos-table th.hdr-yellow { color: #000 !important; }
+
+/* Attachments (photos and PDFs on log entries) */
+.ccdf .att-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ccdf .att-item { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; padding: 4px 8px 4px 4px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); background: var(--card-bg); font-size: 0.85rem; white-space: normal; }
+.ccdf .att-item:hover { border-color: var(--primary); }
+.ccdf .att-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; background: var(--subtle-2, #e2e8f0); }
+.ccdf .att-item .att-icon { display: inline-grid; place-items: center; width: 40px; height: 48px; border-radius: 4px; background: #b91c1c; color: #fff !important; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; }
+.ccdf .att-name { overflow-wrap: anywhere; }
+.ccdf .att-add { margin-top: 8px; }
+.ccdf .attach-group input[type=file] { padding: 8px; display: block; }
+.ccdf .attach-group small { display: block; margin-top: 4px; }
+@media print { .ccdf .att-item { border: 0; padding: 0; } }
+
+/* Staging (test) copy of the site */
+.ccdf-staging-bar { position: sticky; top: 0; z-index: 10060; margin: 0 0 12px; padding: 10px 16px; background: repeating-linear-gradient(-45deg, #b45309 0 18px, #92400e 18px 36px); color: #fff; font-weight: 800; text-align: center; letter-spacing: 0.02em; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+@media print { .ccdf-staging-bar { position: static; background: none; color: #000; border: 2px solid #000; } }
+
+/* Previous Post History */
+.ccdf .prev-unit-fixed { background: var(--input-ro, var(--subtle)); font-weight: 700; cursor: not-allowed; }
+
+/* Four tabs and the clock on one row */
+.ccdf .tab-bar .tab-btn { padding: 10px 12px; }
+.ccdf .tab-bar .facility-clock { font-size: 1.55rem; padding: 0 2px; }
+
+/* RHU ENTRY / RHU Roster: Cell # dropdown shaded with the chosen cell's color (Admin Panel > RHU Roster > Cells) */
+.ccdf select.rhu-cell-colored { background-color: var(--rhu-cell-bg) !important; color: var(--rhu-cell-fg) !important; font-weight: 700; border-color: rgba(0,0,0,.35); }
+.ccdf select.rhu-cell-colored option { background-color: var(--card-bg); color: var(--text); font-weight: 400; }

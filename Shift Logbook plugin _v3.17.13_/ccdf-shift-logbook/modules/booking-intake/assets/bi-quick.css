@@ -1,0 +1,9 @@
+/* ➕ BOOKING INTAKE pop-up on the Shift Log Entry screen. */
+.ccdf .qi-card { max-width: 760px; }
+.ccdf .qi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+.ccdf .qi-grid label { font-weight: 700; font-size: 0.85rem; }
+@media (max-width: 640px) { .ccdf .qi-grid { grid-template-columns: 1fr; } }
+.ccdf #btn-quick-intake .qi-plus { color: #fff; font-weight: 900; font-size: 1.25em; line-height: 1; margin-right: 2px; text-shadow: 0 0 1px rgba(0, 0, 0, 0.4); }
+.ccdf .qi-modal .qi-plus { font-weight: 900; font-size: 1.2em; line-height: 1; }
+.ccdf .qi-modal h2 .qi-plus { color: var(--primary); }
+.ccdf .qi-modal button[type=submit] .qi-plus { color: inherit; }   /* same as the button text: white on blue, dark on light blue */

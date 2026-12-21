@@ -1,0 +1,64 @@
+/* CCDF End of Shift Report tab */
+.ccdf .sr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.ccdf .sr-title { margin: 0 0 6px; }
+.ccdf .sr-shift { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ccdf .sr-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--subtle, #eef2f7); border: 1px solid var(--border); font-weight: 700; font-size: 0.95rem; }
+.ccdf .sr-clear { font-size: 0.85rem; color: var(--text-muted); }
+.ccdf .sr-clear.sr-clear-soon { color: #b45309; font-weight: 700; }
+.ccdf .sr-steps { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 14px; }
+.ccdf .sr-step { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; background: var(--subtle, #eef2f7); color: var(--text); border: 1px solid var(--border); font-weight: 600; font-size: 0.9rem; }
+.ccdf .sr-step:hover { filter: brightness(0.97); }
+.ccdf .sr-step.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ccdf .sr-step-n { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.12); font-size: 0.8rem; font-weight: 700; }
+.ccdf .sr-step.done .sr-step-n { background: #16a34a; color: #fff; }
+.ccdf .sr-step-form { margin-left: auto; }
+.ccdf .sr-panel-title { margin: 0 0 4px; }
+.ccdf .sr-status { margin: 0 0 12px; }
+.ccdf .sr-counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 16px; max-width: 760px; }
+.ccdf .sr-num { max-width: 140px; font-size: 1.15rem; font-weight: 700; text-align: center; }
+.ccdf .sr-time { max-width: 110px; text-align: center; }
+.ccdf .sr-table th[scope=row] { white-space: nowrap; text-align: left; }
+.ccdf .sr-table .sr-c { text-align: center; width: 90px; }
+.ccdf .sr-table input[type=checkbox] { width: 20px; height: 20px; }
+.ccdf .sr-checks { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin: 14px 0 0; }
+.ccdf .sr-checks .field-label { min-width: 220px; margin: 0; }
+.ccdf .sr-booking { margin-top: 14px; }
+.ccdf .sr-actions { margin-top: 16px; gap: 10px; align-items: center; }
+.ccdf .sr-total { margin-top: 14px; padding: 12px 16px; border-radius: 8px; border: 2px solid #16a34a; background: rgba(22, 163, 74, .08); max-width: 760px; }
+.ccdf .sr-total-big { font-size: 1.35rem; }
+.ccdf .sr-total-big strong { font-size: 1.6rem; }
+.ccdf .sr-diff { margin-top: 4px; font-weight: 600; }
+.ccdf .sr-frame { width: 100%; height: 1100px; border: 1px solid var(--border); border-radius: 8px; background: #fff; margin-top: 10px; }
+/* Five tabs and the clock on one row */
+.ccdf .tab-bar:has(#btn-tab-shiftreport) { gap: 5px; flex-wrap: nowrap; align-items: center; }
+.ccdf .tab-bar:has(#btn-tab-shiftreport) .tab-btn { padding: 8px 8px; font-size: 0.82rem; white-space: nowrap; }
+.ccdf .tab-bar:has(#btn-tab-shiftreport) .facility-clock { font-size: 1.2rem; white-space: nowrap; margin-left: auto; }
+@media (max-width: 1100px) { .ccdf .tab-bar:has(#btn-tab-shiftreport) { flex-wrap: wrap; } }
+/* Total Inmates (live) and Totals Match */
+.ccdf .sr-total-row { margin-top: 4px; max-width: 220px; }
+.ccdf .sr-total-inmates { display: block; min-width: 140px; max-width: 140px; padding: 8px 10px; border: 2px solid var(--border); border-radius: 6px; background: var(--subtle, #eef2f7); font-size: 1.3rem; font-weight: 800; text-align: center; }
+.ccdf .sr-match { margin-top: 14px; padding: 12px 16px; border-radius: 8px; border: 2px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; max-width: 760px; }
+.ccdf .sr-match strong { font-size: 1.2rem; }
+.ccdf .sr-match.is-match { border-color: #16a34a; background: rgba(22, 163, 74, .14); color: #166534; }
+.ccdf .sr-match.is-nomatch { border-color: #dc2626; background: rgba(220, 38, 38, .14); color: #b91c1c; }
+[data-theme="dark"] .ccdf .sr-match.is-match, .ccdf[data-theme="dark"] .sr-match.is-match { color: #86efac; }
+[data-theme="dark"] .ccdf .sr-match.is-nomatch, .ccdf[data-theme="dark"] .sr-match.is-nomatch { color: #fca5a5; }
+.ccdf .sr-diff-reason { margin-top: 10px; max-width: 760px; }
+.ccdf .sr-fence-none { margin-top: 12px; max-width: 760px; }
+
+/* Count Monitoring: Count Time and Count Observed By on one row. */
+.ccdf .sr-monitor-line { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.ccdf .sr-monitor-line .sr-monitor-n { min-width: 70px; padding-bottom: 10px; }
+.ccdf .sr-monitor-line .form-group { margin-bottom: 0; }
+.ccdf .sr-monitor-line .form-group:nth-of-type(1) { flex: 0 0 120px; }
+.ccdf .sr-monitor-line .form-group:nth-of-type(2) { flex: 1 1 260px; max-width: 480px; }
+
+/* Notes: the print-size gauge under the box */
+.ccdf .sr-gauge { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 6px; padding: 6px 10px; border-radius: 6px; font-size: .88rem; border: 1px solid var(--border); }
+.ccdf .sr-gauge.is-ok { border-color: #16a34a; background: rgba(22, 163, 74, .10); color: #166534; }
+.ccdf .sr-gauge.is-warn { border-color: #d97706; background: rgba(217, 119, 6, .12); color: #92400e; }
+.ccdf .sr-gauge.is-bad { border-color: #dc2626; background: rgba(220, 38, 38, .12); color: #991b1b; }
+[data-theme="dark"] .ccdf .sr-gauge.is-ok, .ccdf[data-theme="dark"] .sr-gauge.is-ok { color: #86efac; }
+[data-theme="dark"] .ccdf .sr-gauge.is-warn, .ccdf[data-theme="dark"] .sr-gauge.is-warn { color: #fcd34d; }
+[data-theme="dark"] .ccdf .sr-gauge.is-bad, .ccdf[data-theme="dark"] .sr-gauge.is-bad { color: #fca5a5; }
+.ccdf .sr-gauge-count { opacity: .85; }
